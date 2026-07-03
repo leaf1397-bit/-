@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>櫨箱 横ロゴ ダウンロード</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;700&family=Noto+Sans+JP:wght@300;400&display=swap');
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: #f7f0e2;
+      font-family: 'Noto Sans JP', sans-serif;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    h1 { font-family: 'Noto Serif JP', serif; font-size: 13px; color: #5C5142; letter-spacing: 6px; margin-bottom: 2rem; opacity: 0.7; }
+    .logo-wrap { background: white; border-radius: 12px; padding: 3rem 4rem; box-shadow: 0 4px 40px rgba(92,81,66,0.1); margin-bottom: 2rem; }
+    .buttons { display: flex; gap: 12px; flex-wrap: wrap; justify-content: center; }
+    button { font-family: 'Noto Sans JP', sans-serif; font-size: 13px; padding: 10px 24px; border-radius: 6px; border: 1px solid #5C5142; background: white; color: #5C5142; cursor: pointer; letter-spacing: 2px; transition: all 0.2s; }
+    button:hover { background: #5C5142; color: white; }
+    button.primary { background: #CC3520; color: white; border-color: #CC3520; }
+    button.primary:hover { background: #a82a18; border-color: #a82a18; }
+    .size-note { font-size: 11px; color: #999; margin-top: 1rem; letter-spacing: 1px; }
+  </style>
+</head>
+<body>
+  <h1>櫨箱 — 横ロゴ</h1>
+  <div class="logo-wrap">
+    <svg id="logo" width="640" height="80" viewBox="0 0 640 80" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <style>
+          .mincho { font-family: 'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif; }
+          .gothic  { font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', sans-serif; }
+        </style>
+      </defs>
+      <rect width="640" height="80" fill="white"/>
+      <g transform="translate(320,40)">
+        <text x="-170" y="12" text-anchor="middle" class="mincho" font-size="36" font-weight="700" fill="#5C5142" letter-spacing="4">櫨箱</text>
+        <text x="-108" y="12" text-anchor="middle" class="mincho" font-size="28" fill="#5C5142">－</text>
+        <text x="60" y="12" text-anchor="middle" class="gothic" font-size="28" font-weight="400" fill="#5C5142" letter-spacing="3">HAZENOKI BOX</text>
+        <text x="218" y="12" text-anchor="middle" class="mincho" font-size="28" fill="#5C5142">－</text>
+      </g>
+    </svg>
+  </div>
+  <div class="buttons">
+    <button class="primary" onclick="downloadPNG(1280, 160)">PNG 高解像度 (1280px)</button>
+    <button onclick="downloadPNG(640, 80)">PNG 標準 (640px)</button>
+    <button onclick="downloadSVG()">SVG</button>
+  </div>
+  <p class="size-note">※ PNGはCanvasを使って書き出します</p>
+  <script>
+    function downloadSVG() {
+      const svg = document.getElementById('logo');
+      const blob = new Blob([svg.outerHTML], {type: 'image/svg+xml'});
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'hazebako_horizontal_logo.svg';
+      a.click();
+    }
+    function downloadPNG(w, h) {
+      const svg = document.getElementById('logo');
+      const svgData = new XMLSerializer().serializeToString(svg);
+      const canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      const ctx = canvas.getContext('2d');
+      ctx.fillStyle = 'white';
+      ctx.fillRect(0, 0, w, h);
+      const img = new Image();
+      const blob = new Blob([svgData], {type: 'image/svg+xml'});
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        ctx.drawImage(img, 0, 0, w, h);
+        const a = document.createElement('a');
+        a.download = `hazebako_horizontal_logo_${w}px.png`;
+        a.href = canvas.toDataURL('image/png');
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+      img.src = url;
+    }
+  </script>
+</body>
+</html>

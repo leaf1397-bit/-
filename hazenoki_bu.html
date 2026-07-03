@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Data Box — 櫨箱 HAZENOKI BOX</title>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;700&family=Noto+Sans+JP:wght@300;400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --haze:    #E8A800;
+      --momiji:  #CC3520;
+      --kourou:  #d66a35;
+      --shinryo: #5A8A3C;
+      --tsuru:   #5C5142;
+      --mi:      #8B5E3C;
+      --kinari:  #f7f0e2;
+      --white:   #ffffff;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Noto Sans JP', sans-serif;
+      background: var(--white);
+      color: var(--tsuru);
+      overflow-x: hidden;
+    }
+
+    /* ===== NAV ===== */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 3rem;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 0.5px solid rgba(92,81,66,0.15);
+    }
+    .nav-left { display: flex; align-items: center; gap: 1.5rem; }
+    .nav-home {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px; font-weight: 700; letter-spacing: 3px;
+      background: linear-gradient(to right, var(--momiji), var(--kourou), var(--haze));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      text-decoration: none;
+    }
+    .nav-sep { color: var(--tsuru); opacity: 0.3; }
+    .nav-current {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 14px; letter-spacing: 4px;
+      color: var(--kourou);
+    }
+    .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+    .nav-links a {
+      font-size: 12px; letter-spacing: 2px; text-decoration: none;
+      color: var(--tsuru); opacity: 0.7; transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 1; }
+
+    /* ===== HERO ===== */
+    .hero {
+      min-height: 50vh;
+      display: flex; align-items: center;
+      background: var(--kinari);
+      padding: 8rem 3rem 5rem;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background:
+        radial-gradient(ellipse at 20% 50%, rgba(232,168,0,0.08) 0%, transparent 60%),
+        radial-gradient(ellipse at 80% 30%, rgba(204,53,32,0.06) 0%, transparent 60%);
+    }
+    .hero-inner { max-width: 900px; margin: 0 auto; width: 100%; position: relative; z-index: 1; }
+    .hero-eyebrow {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 6px;
+      color: var(--kourou); opacity: 0.8; margin-bottom: 1.5rem;
+    }
+    .hero-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: clamp(36px, 5vw, 60px);
+      font-weight: 700; letter-spacing: 4px;
+      color: var(--tsuru); line-height: 1.2; margin-bottom: 0.5rem;
+    }
+    .hero-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(16px, 2.5vw, 24px);
+      font-weight: 300; letter-spacing: 6px;
+      color: var(--tsuru); opacity: 0.4; margin-bottom: 2rem;
+    }
+    .hero-desc {
+      font-size: 14px; line-height: 2.4;
+      color: var(--tsuru); opacity: 0.75;
+      max-width: 600px; margin-bottom: 1rem;
+    }
+    .hero-desc-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 1px;
+      color: var(--tsuru); opacity: 0.4;
+      max-width: 600px; line-height: 2;
+    }
+
+    /* ===== STATS BAR ===== */
+    .stats-bar {
+      background: var(--white);
+      border-bottom: 0.5px solid rgba(92,81,66,0.12);
+      padding: 1.5rem 3rem;
+    }
+    .stats-inner {
+      max-width: 900px; margin: 0 auto;
+      display: flex; gap: 3rem; align-items: center; flex-wrap: wrap;
+    }
+    .stat { display: flex; flex-direction: column; gap: 4px; }
+    .stat-num {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 28px; font-weight: 600; color: var(--kourou);
+    }
+    .stat-label {
+      font-size: 10px; letter-spacing: 2px;
+      color: var(--tsuru); opacity: 0.45;
+    }
+    .stat-sep { width: 1px; height: 36px; background: rgba(92,81,66,0.12); }
+    .open-badge {
+      margin-left: auto;
+      display: flex; align-items: center; gap: 8px;
+      padding: 8px 16px;
+      border: 0.5px solid rgba(90,138,60,0.35);
+      border-radius: 2px;
+    }
+    .open-badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--shinryo); }
+    .open-badge-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 12px; letter-spacing: 2px; color: var(--shinryo);
+    }
+
+    /* ===== MAIN ===== */
+    main { max-width: 900px; margin: 0 auto; padding: 5rem 3rem; }
+
+    /* ===== CATEGORY ===== */
+    .category { margin-bottom: 5rem; }
+    .category-header {
+      display: flex; align-items: center; gap: 1rem;
+      margin-bottom: 1.5rem; padding-bottom: 1rem;
+      border-bottom: 0.5px solid rgba(92,81,66,0.15);
+    }
+    .category-accent { width: 4px; height: 32px; border-radius: 2px; }
+    .category-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 20px; font-weight: 700;
+      color: var(--tsuru); letter-spacing: 2px;
+    }
+    .category-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 3px;
+      color: var(--tsuru); opacity: 0.4;
+      font-weight: 300; margin-left: 12px;
+    }
+    .category-count {
+      margin-left: auto;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 2px;
+      color: var(--tsuru); opacity: 0.4;
+    }
+
+    /* ===== DATA CARDS ===== */
+    .data-grid {
+      display: grid; grid-template-columns: 1fr; gap: 1rem;
+      background: transparent;
+      border: none;
+    }
+    .data-card {
+      background: var(--white); padding: 1.75rem;
+      border: 0.5px solid rgba(92,81,66,0.15);
+      border-radius: 12px;
+      transition: background 0.2s;
+    }
+    .data-card:hover { background: var(--kinari); }
+    .data-card-top {
+      display: flex; align-items: flex-start;
+      justify-content: space-between; gap: 1rem; margin-bottom: 1rem;
+    }
+    .data-card-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px; font-weight: 700;
+      color: var(--tsuru); letter-spacing: 1px; line-height: 1.4;
+    }
+    .data-card-title-en {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 11px; letter-spacing: 2px;
+      color: var(--tsuru); opacity: 0.35;
+      display: block; margin-top: 3px;
+    }
+    .data-tag {
+      font-size: 9px; letter-spacing: 1px;
+      padding: 3px 8px; border-radius: 1px;
+      white-space: nowrap; flex-shrink: 0;
+    }
+    .tag-open { background: rgba(90,138,60,0.12); color: var(--shinryo); border: 0.5px solid rgba(90,138,60,0.3); }
+    .tag-coming { background: rgba(92,81,66,0.06); color: var(--tsuru); opacity: 0.5; border: 0.5px solid rgba(92,81,66,0.2); }
+    .data-card-desc {
+      font-size: 12px; line-height: 2.2;
+      color: var(--tsuru); opacity: 0.65; margin-bottom: 1.25rem;
+    }
+    .data-card-meta {
+      display: flex; align-items: center; gap: 1rem; flex-wrap: wrap;
+    }
+    .data-meta-item {
+      font-size: 10px; letter-spacing: 1px;
+      color: var(--tsuru); opacity: 0.4;
+    }
+    .data-dl-btn {
+      margin-left: auto;
+      font-size: 10px; letter-spacing: 2px;
+      padding: 6px 14px; border-radius: 1px;
+      border: 0.5px solid rgba(204,53,32,0.3);
+      background: transparent; color: var(--momiji);
+      cursor: pointer; transition: all 0.2s;
+      text-decoration: none;
+    }
+    .data-dl-btn:hover { background: rgba(204,53,32,0.06); border-color: var(--momiji); }
+    .data-dl-btn.disabled {
+      opacity: 0.3; cursor: not-allowed;
+      border-color: rgba(92,81,66,0.2); color: var(--tsuru);
+      pointer-events: none;
+    }
+    .data-view-btn {
+      margin-left: auto;
+      font-size: 10px; letter-spacing: 2px;
+      padding: 6px 14px; border-radius: 1px;
+      border: 0.5px solid rgba(90,138,60,0.4);
+      background: transparent; color: var(--shinryo);
+      cursor: pointer; transition: all 0.2s;
+    }
+    .data-view-btn:hover { background: rgba(90,138,60,0.08); }
+
+    /* データテーブル */
+    .data-table-wrap {
+      grid-column: 1 / -1;
+      max-height: 0; overflow: hidden;
+      transition: max-height 0.4s ease;
+      background: var(--kinari);
+      border-radius: 12px;
+    }
+    .data-table-wrap.open { max-height: 8000px; }
+    .data-table-inner { padding: 2rem; }
+    .data-table-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 16px; font-weight: 700; color: var(--tsuru);
+      margin-bottom: 0.25rem;
+    }
+    .data-table-meta {
+      font-size: 11px; color: var(--tsuru); opacity: 0.5;
+      margin-bottom: 1.5rem;
+    }
+    table.data-table {
+      width: 100%; border-collapse: collapse;
+      background: var(--white); border-radius: 4px; overflow: hidden;
+      font-size: 13px;
+    }
+    table.data-table th {
+      text-align: left; padding: 12px 16px;
+      background: rgba(92,81,66,0.06);
+      font-weight: 700; color: var(--tsuru);
+      letter-spacing: 1px; width: 30%;
+      border-bottom: 0.5px solid rgba(92,81,66,0.1);
+      vertical-align: top;
+    }
+    table.data-table td {
+      padding: 12px 16px; color: var(--tsuru); opacity: 0.85;
+      line-height: 1.8;
+      border-bottom: 0.5px solid rgba(92,81,66,0.08);
+    }
+    table.data-table tr:last-child th,
+    table.data-table tr:last-child td { border-bottom: none; }
+    .data-table-foot {
+      display: flex; align-items: center; gap: 1rem;
+      margin-top: 1.5rem; flex-wrap: wrap;
+    }
+    .data-table-note {
+      font-size: 11px; color: var(--tsuru); opacity: 0.4; line-height: 1.8;
+    }
+
+    /* 外観データ 写真ギャラリー */
+    .gallery-group { margin-bottom: 2.5rem; }
+    .gallery-group:last-child { margin-bottom: 0; }
+    .gallery-group-title {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 15px; font-weight: 700; color: var(--tsuru);
+      margin-bottom: 0.25rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .gallery-group-title .accent-dot {
+      width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0;
+    }
+    .gallery-group-desc {
+      font-size: 12px; color: var(--tsuru); opacity: 0.6;
+      margin-bottom: 1rem; line-height: 1.8; padding-left: 18px;
+    }
+    .gallery-row {
+      display: grid; gap: 12px;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .gallery-2, .gallery-3 { grid-template-columns: repeat(3, 1fr); }
+    .gallery-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .gallery-item { }
+    .gallery-img {
+      aspect-ratio: 1; background: var(--white);
+      border: 0.5px solid rgba(92,81,66,0.15); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; letter-spacing: 2px; color: var(--tsuru); opacity: 0.3;
+      margin-bottom: 0.5rem; overflow: hidden;
+      cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .gallery-img:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(92,81,66,0.12); }
+    .gallery-img img { width: 100%; height: 100%; object-fit: cover; }
+    .gallery-caption {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 13px; font-weight: 700; color: var(--tsuru);
+      margin-bottom: 2px;
+    }
+    .gallery-note {
+      font-size: 11px; line-height: 1.7; color: var(--tsuru); opacity: 0.6;
+    }
+
+    /* ライトボックス */
+    .lightbox {
+      position: fixed; inset: 0; z-index: 1000;
+      background: rgba(26,20,16,0.92);
+      display: none; align-items: center; justify-content: center;
+      padding: 3rem; cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox-content { text-align: center; max-width: 90vw; max-height: 90vh; }
+    .lightbox-img {
+      max-width: 80vw; max-height: 70vh;
+      border-radius: 8px; background: var(--white);
+      min-width: 300px; min-height: 300px;
+      display: flex; align-items: center; justify-content: center;
+      color: rgba(92,81,66,0.3); font-size: 12px; letter-spacing: 2px;
+      object-fit: contain;
+    }
+    .lightbox-caption {
+      font-family: 'Noto Serif JP', serif;
+      color: var(--white); font-size: 16px; font-weight: 700;
+      margin-top: 1.5rem;
+    }
+    .lightbox-note { color: rgba(255,255,255,0.6); font-size: 13px; margin-top: 6px; line-height: 1.8; }
+    .lightbox-close {
+      position: absolute; top: 2rem; right: 2.5rem;
+      color: rgba(255,255,255,0.7); font-size: 28px;
+      cursor: pointer; line-height: 1;
+    }
+    .lightbox-close:hover { color: var(--white); }
+
+    /* 分布ブロック一覧 */
+    .dist-wrap { margin-bottom: 2rem; }
+    .jpmap-legend { display: flex; flex-wrap: wrap; gap: 1rem; margin-bottom: 1.5rem; }
+    .jpmap-legend-item { display: flex; align-items: center; gap: 6px; font-size: 11px; color: var(--tsuru); opacity: 0.7; }
+    .jpmap-swatch { width: 12px; height: 12px; border-radius: 2px; display: inline-block; }
+    .dist-block { margin-bottom: 1rem; }
+    .dist-block-name {
+      font-family: 'Noto Serif JP', serif; font-size: 13px; font-weight: 700;
+      color: var(--tsuru); margin-bottom: 0.5rem; padding-bottom: 4px;
+      border-bottom: 0.5px solid rgba(92,81,66,0.15);
+    }
+    .dist-prefs { display: flex; flex-wrap: wrap; gap: 6px; }
+    .dist-pref {
+      font-size: 12px; padding: 5px 12px; border-radius: 4px;
+      color: #fff; font-weight: 500;
+    }
+    .jpmap-note { font-size: 11px; color: var(--tsuru); opacity: 0.4; margin-top: 1rem; line-height: 1.8; }
+
+    /* 物性データ サブ見出し */
+    .prop-subtitle {
+      font-family: 'Noto Serif JP', serif; font-size: 14px; font-weight: 700;
+      color: var(--tsuru); margin: 2rem 0 0.75rem;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .prop-subtitle:first-child { margin-top: 0; }
+    .prop-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .prop-note { font-size: 11px; color: var(--tsuru); opacity: 0.5; margin-top: 0.75rem; line-height: 1.8; }
+
+    /* テーブル内 写真・色見本セル */
+    .cell-photo {
+      width: 100%; aspect-ratio: 4/3; max-width: 80px;
+      background: var(--white);
+      border: 0.5px solid rgba(92,81,66,0.15); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 9px; letter-spacing: 1px; color: var(--tsuru); opacity: 0.3;
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cell-photo:hover { transform: scale(1.05); box-shadow: 0 4px 12px rgba(92,81,66,0.15); opacity: 0.5; }
+    .cell-swatch {
+      width: 100%; max-width: 60px; aspect-ratio: 1;
+      border-radius: 4px; border: 0.5px solid rgba(92,81,66,0.15);
+      cursor: pointer; transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .cell-swatch:hover { transform: scale(1.08); box-shadow: 0 4px 12px rgba(92,81,66,0.2); }
+
+    /* ラッコール解説・図表 */
+    .laccol-box {
+      background: rgba(204,53,32,0.04);
+      border: 0.5px solid rgba(204,53,32,0.2);
+      border-radius: 8px; padding: 1.5rem; margin-top: 1rem;
+    }
+    .laccol-desc { font-size: 13px; line-height: 2.1; color: var(--tsuru); opacity: 0.85; margin-bottom: 0.75rem; }
+    .laccol-desc:last-child { margin-bottom: 0; }
+    .laccol-warn {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 11px; letter-spacing: 1px; color: var(--momiji);
+      background: rgba(204,53,32,0.08); padding: 4px 12px; border-radius: 4px;
+      margin-top: 0.5rem;
+    }
+    /* 横棒グラフ */
+    .bar-chart { margin-top: 1rem; }
+    .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .bar-label { font-size: 12px; color: var(--tsuru); width: 90px; flex-shrink: 0; text-align: right; }
+    .bar-track { flex: 1; height: 22px; background: rgba(92,81,66,0.08); border-radius: 4px; overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; border-radius: 4px; transition: width 0.6s ease; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; }
+    .bar-value { font-size: 11px; color: #fff; font-weight: 500; }
+    .chart-caption { font-size: 12px; font-weight: 700; color: var(--tsuru); margin: 1.25rem 0 0.75rem; font-family: 'Noto Serif JP', serif; }
+    .chart-pending { font-size: 11px; color: var(--tsuru); opacity: 0.4; padding: 1rem; text-align: center; background: rgba(92,81,66,0.04); border-radius: 6px; border: 0.5px dashed rgba(92,81,66,0.2); }
+
+    /* ===== CONTRIBUTE ===== */
+    .contribute {
+      margin-top: 4rem; padding: 2.5rem;
+      border: 0.5px solid rgba(90,138,60,0.25);
+      border-radius: 2px; background: rgba(90,138,60,0.04);
+    }
+    .contribute h3 {
+      font-family: 'Noto Serif JP', serif;
+      font-size: 18px; font-weight: 700;
+      color: var(--shinryo); margin-bottom: 0.5rem; letter-spacing: 2px;
+    }
+    .contribute h3 span {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 13px; letter-spacing: 3px;
+      color: var(--shinryo); opacity: 0.5;
+      font-weight: 300; margin-left: 10px;
+    }
+    .contribute p {
+      font-size: 13px; line-height: 2.4;
+      color: var(--tsuru); opacity: 0.65; margin: 1rem 0 1.5rem;
+    }
+    .contribute-btn {
+      display: inline-block;
+      font-size: 12px; letter-spacing: 2px;
+      padding: 12px 28px; border-radius: 2px;
+      border: 0.5px solid rgba(90,138,60,0.4);
+      background: transparent; color: var(--shinryo);
+      text-decoration: none; transition: all 0.2s;
+    }
+    .contribute-btn:hover { background: rgba(90,138,60,0.08); }
+
+    /* ===== LICENSE ===== */
+    .license-bar {
+      margin-top: 3rem; padding-top: 2rem;
+      border-top: 0.5px solid rgba(92,81,66,0.12);
+    }
+    .license-bar p {
+      font-size: 11px; letter-spacing: 1px;
+      color: var(--tsuru); opacity: 0.35; line-height: 2;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--white);
+      border-top: 0.5px solid rgba(92,81,66,0.15);
+      padding: 3rem 2rem; text-align: center;
+    }
+    .footer-copy {
+      font-size: 11px; letter-spacing: 1px;
+      color: var(--tsuru); opacity: 0.3;
+    }
+
+    .divider {
+      width: 40px; height: 1px;
+      background: linear-gradient(to right, var(--momiji), var(--haze));
+      margin: 1.5rem 0;
+    }
+
+    @media (max-width: 768px) {
+      nav { padding: 1rem 1.5rem; }
+      .nav-links { display: none; }
+      .hero { padding: 7rem 1.5rem 3rem; }
+      main { padding: 3rem 1.5rem; }
+      .data-grid { grid-template-columns: 1fr; }
+      .stats-inner { gap: 1.5rem; }
+      .open-badge { margin-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-left">
+      <a href="index.html" class="nav-home">櫨箱</a>
+      <span class="nav-sep">/</span>
+      <span class="nav-current">Data Box</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#botany">植物</a></li>
+      <li><a href="#history">歴史・文化</a></li>
+      <li><a href="#ecology">産地・生態</a></li>
+      <li><a href="#craft">工芸・利用</a></li>
+      <li><a href="hazebako_hazenoki.html">ハゼノキとは</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">OPEN DATA — PHASE 1</p>
+      <h1 class="hero-title">ハゼノキ データボックス</h1>
+      <p class="hero-title-en">HAZENOKI DATA BOX</p>
+      <div class="divider"></div>
+      <p class="hero-desc">ハゼノキに関する知識・データを体系的に集め、オープンデータとして公開するアーカイブです。散在する情報を統合し、研究・工芸・教育など、あらゆる活用のための基盤を目指します。</p>
+      <p class="hero-desc-en">An open data archive for Hazenoki — consolidating scattered knowledge into a unified, accessible resource for research, craft, and education.</p>
+    </div>
+  </section>
+
+  <div class="stats-bar">
+    <div class="stats-inner">
+      <div class="stat">
+        <span class="stat-num">4</span>
+        <span class="stat-label">CATEGORIES</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num">16</span>
+        <span class="stat-label">DATASETS</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num">Phase 1</span>
+        <span class="stat-label">CURRENT STAGE</span>
+      </div>
+      <div class="stat-sep"></div>
+      <div class="stat">
+        <span class="stat-num">2026</span>
+        <span class="stat-label">SINCE</span>
+      </div>
+      <div class="open-badge">
+        <div class="open-badge-dot"></div>
+        <span class="open-badge-text">OPEN DATA — CC BY 4.0</span>
+      </div>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- 植物データ -->
+    <div class="category" id="botany">
+      <div class="category-header">
+        <div class="category-accent" style="background:var(--haze);"></div>
+        <div>
+          <span class="category-title">植物データ</span>
+          <span class="category-title-en">Botany & Biology</span>
+        </div>
+        <span class="category-count">4 datasets</span>
+      </div>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">基本植物情報<div class="data-card-title-en">Basic Botanical Profile</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">学名・科名・分類・形態的特徴・生育特性など、ハゼノキの基本的な植物学的データ。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('botany-basic')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 基本植物情報テーブル -->
+        <div class="data-table-wrap" id="botany-basic">
+          <div class="data-table-inner">
+            <div class="data-table-title">基本植物情報 — Basic Botanical Profile</div>
+            <div class="data-table-meta">ハゼノキの基本的な植物学的データ / 出典：YList・各種植物図鑑</div>
+            <table class="data-table">
+              <!-- ▼ 各行：<th>項目名</th><td>内容</td> の形式。後から行を追加・編集・削除できます ▼ -->
+              <tr><th>和名</th><td>ハゼノキ（櫨の木・黄櫨）</td></tr>
+              <tr><th>学名</th><td><em>Toxicodendron succedaneum</em> (L.) Kuntze</td></tr>
+              <tr><th>英名</th><td>Japanese wax tree, Wax tree</td></tr>
+              <tr><th>科名</th><td>ウルシ科（Anacardiaceae）</td></tr>
+              <tr><th>属名</th><td>ウルシ属（Toxicodendron）</td></tr>
+              <tr><th>分類</th><td>落葉小高木（広葉樹）</td></tr>
+              <tr><th>樹高</th><td>7〜10 m</td></tr>
+              <tr><th>花期</th><td>5〜6月（雌雄異株・黄緑色の5弁花・円錐花序）</td></tr>
+              <tr><th>結実期</th><td>秋（灰褐色の小さな果実を多数つける）</td></tr>
+              <tr><th>葉</th><td>奇数羽状複葉（小葉9〜15枚、長さ5〜12cm、全縁、両面無毛）。秋に紅葉</td></tr>
+              <tr><th>主な品種<br>（現存品種）</th><td>昭和福（しょうわふく）・伊吉（いきち）・葡萄（ぶどう）・松山（まつやま）・王（おう）・群烏（むれがらす）</td></tr>
+              <tr><th>分布</th><td>関東以西〜四国・九州・沖縄・小笠原（暖地の山野・丘陵地）</td></tr>
+              <tr><th>主な用途</th><td>木蝋（和蝋燭）・染料・観賞用</td></tr>
+              <!-- ▲ ここまで ▲ -->
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ CSVダウンロードは今後追加予定です。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">外観データ<div class="data-card-title-en">Appearance Gallery</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">全体・品種・葉・花・幹・果実・種子など、ハゼノキの外観を写真で記録したギャラリーデータ。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">PHOTO</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('botany-appearance')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 外観データ ギャラリー -->
+        <div class="data-table-wrap" id="botany-appearance">
+          <div class="data-table-inner">
+            <div class="data-table-title">外観データ — Appearance Gallery</div>
+            <div class="data-table-meta">ハゼノキの各部位・品種ごとの外観写真と解説</div>
+
+            <!-- 全体 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#5A8A3C;"></span>全体 / Whole Tree</div>
+              <div class="gallery-group-desc">樹形全体の外観。樹高7〜10mの落葉小高木で、枝が広がる。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '夏の全体', '緑葉に覆われた夏期の樹形。')">photo</div>
+                  <div class="gallery-caption">夏の全体</div>
+                  <div class="gallery-note">緑葉に覆われた夏期の樹形。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '秋の全体', '紅葉した晩秋の樹形。')">photo</div>
+                  <div class="gallery-caption">秋の全体</div>
+                  <div class="gallery-note">紅葉した晩秋の樹形。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '結実（冬）', '葉を落とし実をつけた冬の樹形。')">photo</div>
+                  <div class="gallery-caption">結実（冬）</div>
+                  <div class="gallery-note">葉を落とし実をつけた冬の樹形。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 品種 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#CC3520;"></span>品種 / Varieties</div>
+              <div class="gallery-group-desc">現存する主な6品種の外観。それぞれ葉・実・蝋質などに特徴がある。</div>
+              <div class="gallery-row cols-3">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '昭和福（しょうわふく）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">昭和福（しょうわふく）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '伊吉（いきち）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">伊吉（いきち）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '葡萄（ぶどう）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">葡萄（ぶどう）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '松山（まつやま）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">松山（まつやま）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '王（おう）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">王（おう）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '群烏（むれがらす）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">群烏（むれがらす）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 葉 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#5A8A3C;"></span>葉 / Leaves</div>
+              <div class="gallery-group-desc">奇数羽状複葉。小葉9〜15枚、全縁、両面無毛。季節で色が変化する。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '春の葉', '芽吹いたばかりの若葉。')">photo</div>
+                  <div class="gallery-caption">春の葉</div>
+                  <div class="gallery-note">芽吹いたばかりの若葉。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '夏の葉', '濃緑色に茂った成葉。')">photo</div>
+                  <div class="gallery-caption">夏の葉</div>
+                  <div class="gallery-note">濃緑色に茂った成葉。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '秋の葉（紅葉）', '鮮やかに紅葉した秋の葉。')">photo</div>
+                  <div class="gallery-caption">秋の葉（紅葉）</div>
+                  <div class="gallery-note">鮮やかに紅葉した秋の葉。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 花 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#E8A800;"></span>花 / Flowers</div>
+              <div class="gallery-group-desc">雌雄異株。5〜6月に黄緑色の小さな5弁花を円錐花序につける。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '雄花', '5本の雄しべを持つ雄花。')">photo</div>
+                  <div class="gallery-caption">雄花</div>
+                  <div class="gallery-note">5本の雄しべを持つ雄花。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '雌花', '柱頭が3裂した雌しべを持つ雌花。')">photo</div>
+                  <div class="gallery-caption">雌花</div>
+                  <div class="gallery-note">柱頭が3裂した雌しべを持つ雌花。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '開花全体', '円錐花序に多数の花をつけた開花時の様子。')">photo</div>
+                  <div class="gallery-caption">開花全体</div>
+                  <div class="gallery-note">円錐花序に多数の花をつけた開花時の様子。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 幹 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#5C5142;"></span>幹 / Trunk</div>
+              <div class="gallery-group-desc">灰褐色で、樹齢を重ねると縦に割れ目が入る。代表的な3例。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '幹 ①', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">幹 ①</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '幹 ②', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">幹 ②</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '幹 ③', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">幹 ③</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 果実 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#d66a35;"></span>果実 / Fruit</div>
+              <div class="gallery-group-desc">秋に熟す灰褐色の小さな果実。品種ごとに大きさ・蝋質が異なる。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '果実（品種A）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">果実（品種A）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '果実（品種B）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">果実（品種B）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '果実（品種C）', '説明文をここに記載。')">photo</div>
+                  <div class="gallery-caption">果実（品種C）</div>
+                  <div class="gallery-note">説明文をここに記載。</div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 種子 -->
+            <div class="gallery-group">
+              <div class="gallery-group-title"><span class="accent-dot" style="background:#8B5E3C;"></span>種子 / Seeds</div>
+              <div class="gallery-group-desc">果実の中の種子。植物としての生命のサイクルを記録。</div>
+              <div class="gallery-row">
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '種子', '採取・乾燥させた種子の外観。')">photo</div>
+                  <div class="gallery-caption">種子</div>
+                  <div class="gallery-note">採取・乾燥させた種子の外観。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '種子断面', '種子の内部構造。')">photo</div>
+                  <div class="gallery-caption">種子断面</div>
+                  <div class="gallery-note">種子の内部構造。</div>
+                </div>
+                <div class="gallery-item">
+                  <div class="gallery-img" onclick="openLightbox(this, '発芽', '種子から芽吹いた様子。')">photo</div>
+                  <div class="gallery-caption">発芽</div>
+                  <div class="gallery-note">種子から芽吹いた様子。</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 写真は順次追加予定です。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">国内分布データ<div class="data-card-title-en">Domestic Distribution</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">都道府県別の自生・栽培分布情報。歴史的産地・現在の栽培地域のデータ。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('botany-distribution')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 国内分布データ テーブル -->
+        <div class="data-table-wrap" id="botany-distribution">
+          <div class="data-table-inner">
+            <div class="data-table-title">国内分布データ — Domestic Distribution</div>
+            <div class="data-table-meta">ハゼノキの国内における自生・栽培分布</div>
+
+            <!-- 分布ブロック一覧 -->
+            <div class="dist-wrap">
+              <div class="jpmap-legend">
+                <span class="jpmap-legend-item"><span class="jpmap-swatch" style="background:#CC3520;"></span>主要生産地</span>
+                <span class="jpmap-legend-item"><span class="jpmap-swatch" style="background:#d66a35;"></span>生産地</span>
+                <span class="jpmap-legend-item"><span class="jpmap-swatch" style="background:#E8A800;"></span>分布あり</span>
+                <span class="jpmap-legend-item"><span class="jpmap-swatch" style="background:#cdb892;"></span>記録あり</span>
+                <span class="jpmap-legend-item"><span class="jpmap-swatch" style="background:#bcb4a5;"></span>分布なし</span>
+              </div>
+              <div id="dist-blocks"></div>
+              <p class="jpmap-note">※ 分布レベルは後から編集できます。</p>
+            </div>
+
+            <table class="data-table">
+              <!-- ▼ 各行：<th>地域</th><td>状況</td> の形式 ▼ -->
+              <tr><th>分布域</th><td>関東地方以西〜四国・九州・沖縄・小笠原諸島</td></tr>
+              <tr><th>生育環境</th><td>暖地の山野・丘陵地〜沿海地域</td></tr>
+              <tr><th>主な歴史的産地</th><td>九州（福岡・長崎・熊本）、四国（愛媛）など西日本一帯</td></tr>
+              <tr><th>渡来の経緯</th><td>江戸時代に琉球経由で薩摩藩に渡来、木蝋採取用に栽培。一部が野生化</td></tr>
+              <tr><th>海外分布</th><td>朝鮮半島・台湾・中国・東南アジア（インド・マレーシアなど）</td></tr>
+              <!-- ▲ ここまで ▲ -->
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 都道府県別の詳細データ・CSVダウンロードは今後追加予定です。</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">物性データ<div class="data-card-title-en">Physical Properties</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">木材・木蝋の物理的性質、脂肪酸組成などの化学成分含有量データ。論文・公的資料に基づく科学的データ。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('botany-property')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 物性データ テーブル -->
+        <div class="data-table-wrap" id="botany-property">
+          <div class="data-table-inner">
+            <div class="data-table-title">物性データ — Physical Properties</div>
+            <div class="data-table-meta">ハゼノキの木材・木蝋・化学成分の物理的・化学的性質</div>
+
+            <!-- ① 木材データ -->
+            <div class="prop-subtitle"><span class="prop-dot" style="background:#8B5E3C;"></span>① 木材データ / Wood</div>
+            <table class="data-table">
+              <tr><th>気乾比重</th><td>—（データ収集中）</td></tr>
+              <tr><th>心材・辺材</th><td>—（データ収集中）</td></tr>
+              <tr><th>木理・特徴</th><td>木目が細かく加工しやすい。漆器の木地などに利用</td></tr>
+            </table>
+            <p class="prop-note">※ 数値データは論文等から順次追記予定です。</p>
+
+            <!-- ② 木蝋データ -->
+            <div class="prop-subtitle"><span class="prop-dot" style="background:#E8A800;"></span>② 木蝋データ / Japan Wax</div>
+            <table class="data-table">
+              <tr><th>分類</th><td>脂肪酸トリグリセリドを主成分とする「油脂」（名称はロウだが化学的には脂肪）</td></tr>
+              <tr><th>状態</th><td>常温で固体、淡黄色。精製により白色化</td></tr>
+              <tr><th>融点</th><td>約49〜56℃</td></tr>
+              <tr><th>ヨウ素価</th><td>3〜51（不乾性油）</td></tr>
+              <tr><th>採取部位</th><td>果皮（中果皮）</td></tr>
+              <tr><th>特徴</th><td>飽和脂肪酸が8割以上で酸化に強い。日本酸由来の粘靱性（ねばり）をもつ</td></tr>
+              <tr><th>INCI名</th><td>Rhus Succedanea Fruit Wax</td></tr>
+            </table>
+            <p class="prop-note">出典：化粧品成分オンライン（cosmetic-ingredients.org）、油脂化学便覧 改訂3版 ほか</p>
+
+            <!-- ③ 化学成分含有量データ -->
+            <div class="prop-subtitle"><span class="prop-dot" style="background:#CC3520;"></span>③ 化学成分含有量データ / Composition</div>
+            <table class="data-table">
+              <thead>
+                <tr><th style="width:34%;">脂肪酸名</th><th style="width:33%;">炭素数:二重結合</th><th style="width:33%;">比率</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>パルミチン酸</td><td>C16:0（飽和）</td><td>約77%</td></tr>
+                <tr><td>ステアリン酸</td><td>C18:0（飽和）</td><td>約5%</td></tr>
+                <tr><td>日本酸※</td><td>C20:0 / C22:0（飽和）</td><td>約6%</td></tr>
+                <tr><td>オレイン酸</td><td>C18:1（不飽和）</td><td>約12%</td></tr>
+              </tbody>
+            </table>
+            <p class="prop-note">※ 日本酸＝エイコサン二酸(C20)とドコサン二酸(C22)の総称。木蝋特有の粘靱性の由来。組成は一例で、品種・産地により変動します。<br>出典：化粧品用油脂の科学（広田 博, 1997）ほか。</p>
+
+            <!-- ラッコール -->
+            <div class="prop-subtitle"><span class="prop-dot" style="background:#CC3520;"></span>ラッコール / Laccol</div>
+            <div class="laccol-box">
+              <p class="laccol-desc">ラッコール（Laccol、CAS 5862-27-1）は、ウルシ科植物に含まれるウルシオール類の一種で、3位に炭素17個の側鎖をもつカテコール誘導体です。ハゼノキ・ヤマハゼ・ツタウルシなどに含まれ、ウルシオールと並ぶ主要なアレルゲン成分として知られています。</p>
+              <p class="laccol-desc">側鎖の不飽和度が高いほど皮膚炎（かぶれ）を起こしやすく、ハゼノキを扱う際の「かぶれ」の主因となります。一方で、その化学的特性から塗料（ラッカー）としての価値も持ち、東南アジアではラッコールを多く含むウルシが漆の原料に利用されています。</p>
+              <span class="laccol-warn">⚠ アレルギー性接触皮膚炎の原因物質</span>
+            </div>
+
+            <!-- 季節変動グラフ（プレースホルダー） -->
+            <div class="chart-caption">ラッコール含有量の季節変動</div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">春</span>
+                <div class="bar-track"><div class="bar-fill" style="width:55%;background:#5A8A3C;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">夏</span>
+                <div class="bar-track"><div class="bar-fill" style="width:80%;background:#E8A800;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">秋</span>
+                <div class="bar-track"><div class="bar-fill" style="width:65%;background:#d66a35;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">冬</span>
+                <div class="bar-track"><div class="bar-fill" style="width:35%;background:#5C5142;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+            </div>
+            <p class="prop-note">※ 上記の数値はイメージです。実際の季節変動データ（論文値）を入手し次第、正確な数値に差し替えます。</p>
+
+            <!-- 含有部位グラフ（プレースホルダー） -->
+            <div class="chart-caption">部位別ラッコール含有量</div>
+            <div class="bar-chart">
+              <div class="bar-row">
+                <span class="bar-label">樹皮</span>
+                <div class="bar-track"><div class="bar-fill" style="width:90%;background:#CC3520;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">葉</span>
+                <div class="bar-track"><div class="bar-fill" style="width:50%;background:#d66a35;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">果皮</span>
+                <div class="bar-track"><div class="bar-fill" style="width:30%;background:#E8A800;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+              <div class="bar-row">
+                <span class="bar-label">材部</span>
+                <div class="bar-track"><div class="bar-fill" style="width:15%;background:#8B5E3C;"><span class="bar-value">データ準備中</span></div></div>
+              </div>
+            </div>
+            <p class="prop-note">※ 上記の数値はイメージです。論文・実測データを入手し次第、正確な数値に差し替えます。出典：コトバンク（ラッコール）、ウルシオール（Wikipedia）ほか。</p>
+
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 論文データの追記・CSVダウンロードは今後追加予定です。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 歴史・文化 -->
+    <div class="category" id="history">
+      <div class="category-header">
+        <div class="category-accent" style="background:var(--momiji);"></div>
+        <div>
+          <span class="category-title">歴史・文化データ</span>
+          <span class="category-title-en">History & Culture</span>
+        </div>
+        <span class="category-count">4 datasets</span>
+      </div>
+      <div class="data-grid">
+        <!-- ① 天然記念物・並木・名木 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">天然記念物・並木・名木<div class="data-card-title-en">Natural Monuments & Notable Trees</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">天然記念物・指定文化財に登録されたハゼノキ、ハゼ並木、名前のついた名木・古木の情報。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('history-monument')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 天然記念物・並木・名木 テーブル -->
+        <div class="data-table-wrap" id="history-monument">
+          <div class="data-table-inner">
+            <div class="data-table-title">天然記念物・並木・名木 — Natural Monuments & Notable Trees</div>
+            <div class="data-table-meta">天然記念物・指定文化財登録、ハゼ並木、名前のついた名木・古木の記録</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:14%;">写真</th>
+                  <th style="width:20%;">名称</th>
+                  <th style="width:16%;">所在地</th>
+                  <th style="width:20%;">指定区分</th>
+                  <th style="width:30%;">備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集・削除できます ▼ -->
+                <tr>
+                  <td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td>
+                  <td>（名称未登録）</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>情報を収集中です。天然記念物・並木・名木の情報をお持ちの方はお問い合わせください。</td>
+                </tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 全国の天然記念物・指定文化財・ハゼ並木・名木の情報を順次収録予定です。情報提供を歓迎します。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ② 文化財・史跡 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">文化財・史跡<div class="data-card-title-en">Cultural Properties & Historic Sites</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">ハゼノキ・木蝋産業に関連する文化財・史跡・歴史的建造物の情報。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('history-color')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 文化財・史跡 テーブル -->
+        <div class="data-table-wrap" id="history-color">
+          <div class="data-table-inner">
+            <div class="data-table-title">文化財・史跡 — Cultural Properties & Historic Sites</div>
+            <div class="data-table-meta">ハゼノキ・木蝋産業に関連する文化財・史跡・歴史的建造物</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:14%;">写真</th>
+                  <th style="width:20%;">名称</th>
+                  <th style="width:16%;">所在地</th>
+                  <th style="width:20%;">指定区分</th>
+                  <th style="width:30%;">備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集・削除できます ▼ -->
+                <tr>
+                  <td><div class="cell-photo">photo</div></td>
+                  <td>（名称未登録）</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>情報を収集中です。木蝋産業関連の文化財・史跡の情報をお持ちの方はお問い合わせください。</td>
+                </tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 木蝋産業の史跡・歴史的建造物・文化財を順次収録予定です。情報提供を歓迎します。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ③ 記念館・地名・民俗データ -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">記念館・地名・民俗データ<div class="data-card-title-en">Museums, Place Names & Folklore</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">ハゼノキ・木蝋に関する記念館・資料館、由来する地名・民話・民俗的記録のデータベース。各地の呼称・伝承を収録予定。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('history-folklore')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 記念館・地名・民俗データ テーブル -->
+        <div class="data-table-wrap" id="history-folklore">
+          <div class="data-table-inner">
+            <div class="data-table-title">記念館・地名・民俗データ — Museums, Place Names & Folklore</div>
+            <div class="data-table-meta">ハゼノキ・木蝋に関する記念館・資料館、地名・民俗の記録</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:14%;">写真</th>
+                  <th style="width:20%;">名称</th>
+                  <th style="width:16%;">所在地</th>
+                  <th style="width:20%;">指定区分</th>
+                  <th style="width:30%;">備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集・削除できます ▼ -->
+                <tr>
+                  <td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td>
+                  <td>（名称未登録）</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>情報を収集中です。記念館・資料館・地名・民俗の情報をお持ちの方はお問い合わせください。</td>
+                </tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 記念館・資料館・地名・民俗データを順次収録予定です。情報提供を歓迎します。</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ④ 文献・史料リスト -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">文献・史料リスト<div class="data-card-title-en">Historical References</div></div>
+            </div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">ハゼノキに言及した古典文献・史料・書籍のリスト。書名・著者・出版年・出版社などを収録。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('history-reference')">データを見る ▾</button>
+          </div>
+        </div>
+
+        <!-- 文献・史料リスト テーブル -->
+        <div class="data-table-wrap" id="history-reference">
+          <div class="data-table-inner">
+            <div class="data-table-title">文献・史料リスト — Historical References</div>
+            <div class="data-table-meta">ハゼノキ・木蝋に言及した文献・史料・書籍</div>
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th style="width:12%;">写真</th>
+                  <th style="width:24%;">書籍名</th>
+                  <th style="width:16%;">著者名</th>
+                  <th style="width:10%;">出版年</th>
+                  <th style="width:16%;">出版社</th>
+                  <th style="width:22%;">備考</th>
+                </tr>
+              </thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集・削除できます ▼ -->
+                <tr>
+                  <td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td>
+                  <td>（書籍名未登録）</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>—</td>
+                  <td>情報を収集中です。文献・史料の情報をお持ちの方はお問い合わせください。</td>
+                </tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot">
+              <span class="data-table-note">※ 文献・史料リストを順次収録予定です。情報提供を歓迎します。</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 産地・生態 -->
+    <div class="category" id="ecology">
+      <div class="category-header">
+        <div class="category-accent" style="background:var(--shinryo);"></div>
+        <div>
+          <span class="category-title">産地・生態データ</span>
+          <span class="category-title-en">Distribution & Ecology</span>
+        </div>
+        <span class="category-count">2 datasets</span>
+      </div>
+      <div class="data-grid">
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">成長・栽培データ<div class="data-card-title-en">Growth & Cultivation</div></div>
+            </div>
+            <span class="data-tag tag-coming">準備中</span>
+          </div>
+          <p class="data-card-desc">樹齢・樹高・幹径・栽培環境・収量などの成長記録データ。自家栽培の実データを順次追加予定。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span>
+            <span class="data-meta-item">準備中</span>
+            <span class="data-view-btn" style="opacity:0.3;cursor:not-allowed;border-color:rgba(92,81,66,0.2);color:var(--tsuru);">準備中</span>
+          </div>
+        </div>
+        <div class="data-card">
+          <div class="data-card-top">
+            <div>
+              <div class="data-card-title">生産量推移<div class="data-card-title-en">Production Statistics</div></div>
+            </div>
+            <span class="data-tag tag-coming">準備中</span>
+          </div>
+          <p class="data-card-desc">木蝋・ハゼノキ実の歴史的生産量推移データ。明治〜現代の統計を収録予定。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">CSV</span>
+            <span class="data-meta-item">準備中</span>
+            <a class="data-dl-btn disabled">Coming Soon</a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 工芸・利用 -->
+    <div class="category" id="craft">
+      <div class="category-header">
+        <div class="category-accent" style="background:var(--kourou);"></div>
+        <div>
+          <span class="category-title">工芸・利用データ</span>
+          <span class="category-title-en">Craft & Utilization</span>
+        </div>
+        <span class="category-count">6 datasets</span>
+      </div>
+      <div class="data-grid">
+
+        <!-- ① 木蝋 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">木蝋<div class="data-card-title-en">Japan Wax</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">和蝋燭・鬢付け油など、木蝋を原料とした製品・用途のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-wax')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-wax">
+          <div class="data-table-inner">
+            <div class="data-table-title">木蝋 — Japan Wax</div>
+            <div class="data-table-meta">木蝋を原料とした製品・用途</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:14%;">写真</th><th style="width:20%;">名称</th>
+                <th style="width:16%;">産地</th><th style="width:18%;">用途</th><th style="width:32%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます ▼ -->
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>和蝋燭</td><td>愛媛・福岡 ほか</td><td>照明・仏事・茶道</td><td>木蝋を原料とした伝統的な蝋燭。煤が少なく炎が大きい。</td></tr>
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>鬢付け油</td><td>—</td><td>整髪料</td><td>歌舞伎・相撲・日本舞踊で使われる伝統的な整髪料。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 製品・用途を順次収録予定です。</span></div>
+          </div>
+        </div>
+
+        <!-- ② 工芸 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">工芸<div class="data-card-title-en">Craft</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">都城大弓など、ハゼノキを材料とする工芸品のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-craft')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-craft">
+          <div class="data-table-inner">
+            <div class="data-table-title">工芸 — Craft</div>
+            <div class="data-table-meta">ハゼノキを材料とする工芸品</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:14%;">写真</th><th style="width:20%;">名称</th>
+                <th style="width:16%;">産地</th><th style="width:20%;">指定区分</th><th style="width:30%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます ▼ -->
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>都城大弓</td><td>宮崎県都城市</td><td>国指定伝統的工芸品</td><td>竹とハゼノキ等を組み合わせた複合弓。国内和弓生産の約8割を占める。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 工芸品を順次収録予定です。</span></div>
+          </div>
+        </div>
+
+        <!-- ③ 染色 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">染色<div class="data-card-title-en">Dyeing</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">黄櫨染・櫨染など、ハゼノキを用いた染色の技法・事例のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-dye')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-dye">
+          <div class="data-table-inner">
+            <div class="data-table-title">染色 — Dyeing</div>
+            <div class="data-table-meta">ハゼノキを用いた染色の技法・事例</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:16%;">色見本</th><th style="width:22%;">名称</th>
+                <th style="width:24%;">技法</th><th style="width:38%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます（color値を変えると色見本が変わります） ▼ -->
+                <tr><td><div class="cell-swatch" style="background:#d66a35;" onclick="openSwatchLightbox(this)"></div></td><td>黄櫨染（こうろぜん）</td><td>ハゼ＋蘇芳による複合染め</td><td>天皇の御袍の色。絶対禁色。</td></tr>
+                <tr><td><div class="cell-swatch" style="background:#E8A800;" onclick="openSwatchLightbox(this)"></div></td><td>櫨染（はじぞめ）</td><td>心材による染色</td><td>平安時代から高貴な身分の衣に用いられた深い黄色。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 染色の技法・事例を順次収録予定です。</span></div>
+          </div>
+        </div>
+
+        <!-- ④ アート -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">アート<div class="data-card-title-en">Art</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">ハゼノキをテーマ・素材とする現代アーティストの作品のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-art')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-art">
+          <div class="data-table-inner">
+            <div class="data-table-title">アート — Art</div>
+            <div class="data-table-meta">ハゼノキをテーマ・素材とする現代アート作品</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:14%;">写真</th><th style="width:22%;">作品名</th>
+                <th style="width:18%;">作家名</th><th style="width:12%;">制作年</th><th style="width:34%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます ▼ -->
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>（作品名未登録）</td><td>—</td><td>—</td><td>情報を収集中です。ハゼノキをテーマにした作品の情報を歓迎します。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 現代アート作品を順次収録予定です。情報提供を歓迎します。</span></div>
+          </div>
+        </div>
+
+        <!-- ⑤ 日用 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">日用<div class="data-card-title-en">Daily Goods</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">かつて存在したポマード・ワックス・クレヨンなど、木蝋を用いた日用品のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-daily')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-daily">
+          <div class="data-table-inner">
+            <div class="data-table-title">日用 — Daily Goods</div>
+            <div class="data-table-meta">木蝋を用いた日用品（歴史的なものを含む）</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:14%;">写真</th><th style="width:22%;">製品名</th>
+                <th style="width:18%;">メーカー</th><th style="width:12%;">時代</th><th style="width:34%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます ▼ -->
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>ポマード</td><td>—</td><td>—</td><td>木蝋を原料とした整髪料。かつて広く流通した。</td></tr>
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>クレヨン・ワックス</td><td>—</td><td>—</td><td>木蝋を原料に用いた筆記具・つや出し材。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 日用品（歴史的なものを含む）を順次収録予定です。</span></div>
+          </div>
+        </div>
+
+        <!-- ⑥ 化学 -->
+        <div class="data-card">
+          <div class="data-card-top">
+            <div><div class="data-card-title">化学<div class="data-card-title-en">Chemical</div></div></div>
+            <span class="data-tag tag-open">OPEN</span>
+          </div>
+          <p class="data-card-desc">コーティング材・化粧品関係など、現代の化学的利用・製品のリスト。</p>
+          <div class="data-card-meta">
+            <span class="data-meta-item">TABLE</span><span class="data-meta-item">2026.06</span>
+            <button class="data-view-btn" onclick="toggleTable('craft-chem')">データを見る ▾</button>
+          </div>
+        </div>
+        <div class="data-table-wrap" id="craft-chem">
+          <div class="data-table-inner">
+            <div class="data-table-title">化学 — Chemical</div>
+            <div class="data-table-meta">コーティング材・化粧品など現代の化学的利用</div>
+            <table class="data-table">
+              <thead><tr>
+                <th style="width:14%;">写真</th><th style="width:24%;">製品・用途</th>
+                <th style="width:18%;">分野</th><th style="width:44%;">備考</th>
+              </tr></thead>
+              <tbody>
+                <!-- ▼ 各行を追加・編集できます ▼ -->
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>リップクリーム・口紅</td><td>化粧品</td><td>木蝋を基剤に用いた化粧品。肌への安全性が高い天然由来成分。</td></tr>
+                <tr><td><div class="cell-photo" onclick="openCellLightbox(this)">photo</div></td><td>コーティング剤</td><td>工業</td><td>紙・繊維・木材のコーティング、精密機器の潤滑材など。</td></tr>
+                <!-- ▲ ここまで ▲ -->
+              </tbody>
+            </table>
+            <div class="data-table-foot"><span class="data-table-note">※ 化学的利用・製品を順次収録予定です。</span></div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- CONTRIBUTE -->
+    <div class="contribute">
+      <h3>データに貢献する<span>Contribute Data</span></h3>
+      <p>ハゼノキに関する情報・研究・記録をお持ちの方、このデータボックスへの情報提供を歓迎します。研究者・農家・工芸家・地域の方々など、立場を問わずご参加いただけます。将来的にはコミュニティによるオープンな編集・追加を目指しています。（Phase 2以降）</p>
+      <a href="index.html#contact" class="contribute-btn">お問い合わせ・情報提供</a>
+    </div>
+
+    <div class="license-bar">
+      <p>
+        このデータボックスのデータはCreative Commons Attribution 4.0 International (CC BY 4.0) ライセンスのもと公開されています。利用・転載・改変・商用利用可。出典として「櫨箱 HAZENOKI BOX Data Box」の表記をお願いします。<br>
+        This dataset is licensed under CC BY 4.0. You are free to use, share, and adapt with attribution to "HAZENOKI BOX Data Box".
+      </p>
+    </div>
+
+  </main>
+
+  <footer>
+    <div style="display:flex;justify-content:center;margin-bottom:0.75rem;">
+      <svg width="320" height="40" viewBox="0 0 640 80" xmlns="http://www.w3.org/2000/svg">
+        <defs><style>
+          .fml { font-family:'Noto Serif JP','Hiragino Mincho ProN','Yu Mincho',serif; }
+          .fgl { font-family:'Noto Sans JP','Hiragino Kaku Gothic ProN',sans-serif; }
+        </style></defs>
+        <g transform="translate(320,40)">
+          <text x="-170" y="12" text-anchor="middle" class="fml" font-size="36" font-weight="700" fill="#5C5142" letter-spacing="4">櫨箱</text>
+          <text x="-108" y="12" text-anchor="middle" class="fml" font-size="28" fill="#5C5142">－</text>
+          <text x="60"   y="12" text-anchor="middle" class="fgl" font-size="28" font-weight="400" fill="#5C5142" letter-spacing="3">HAZENOKI BOX</text>
+          <text x="218"  y="12" text-anchor="middle" class="fml" font-size="28" fill="#5C5142">－</text>
+        </g>
+      </svg>
+    </div>
+    <p class="footer-copy">© 2026 HAZENOKI BOX. Data Box — Open Data Initiative.</p>
+  </footer>
+
+  <!-- ライトボックス -->
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="lightbox-close" onclick="closeLightbox()">×</span>
+    <div class="lightbox-content">
+      <div class="lightbox-img" id="lightbox-img">photo</div>
+      <div class="lightbox-caption" id="lightbox-caption"></div>
+      <div class="lightbox-note" id="lightbox-note"></div>
+    </div>
+  </div>
+
+  <script>
+    function toggleTable(id) {
+      const el = document.getElementById(id);
+      el.classList.toggle('open');
+    }
+
+    // ===== 分布ブロック一覧 =====
+    // レベル: 4=主要生産地, 3=生産地, 2=分布あり, 1=記録あり, 0=分布なし
+    // ▼ 各県のレベル（数値）を変えるだけで色が変わります ▼
+    const distBlocks = [
+      ['九州・沖縄', [['福岡',4],['長崎',4],['熊本',4],['佐賀',3],['大分',3],['宮崎',3],['鹿児島',3],['沖縄',2]]],
+      ['四国', [['愛媛',4],['高知',3],['香川',2],['徳島',2]]],
+      ['中国', [['山口',2],['広島',2],['岡山',2],['島根',2],['鳥取',2]]],
+      ['近畿', [['和歌山',3],['大阪',2],['兵庫',2],['京都',2],['奈良',2],['三重',2],['滋賀',2]]],
+      ['中部', [['愛知',2],['静岡',2],['岐阜',2],['山梨',2],['福井',2],['石川',1],['富山',1],['長野',1],['新潟',1]]],
+      ['関東', [['千葉',2],['神奈川',2],['東京',1],['埼玉',1],['茨城',1],['栃木',1],['群馬',1]]],
+      ['東北・北海道', [['福島',1],['宮城',0],['山形',0],['岩手',0],['秋田',0],['青森',0],['北海道',0]]],
+    ];
+
+    const levelColors = {
+      4: '#CC3520',
+      3: '#d66a35',
+      2: '#E8A800',
+      1: '#cdb892',
+      0: '#bcb4a5',
+    };
+    const levelTextColors = {
+      4: '#fff', 3: '#fff', 2: '#fff', 1: '#5C5142', 0: '#fff',
+    };
+    const levelLabels = {
+      4: '主要生産地', 3: '生産地', 2: '分布あり', 1: '記録あり', 0: '分布なし',
+    };
+
+    function buildDistBlocks() {
+      const container = document.getElementById('dist-blocks');
+      if (!container) return;
+      distBlocks.forEach(([blockName, prefs]) => {
+        const block = document.createElement('div');
+        block.className = 'dist-block';
+        const title = document.createElement('div');
+        title.className = 'dist-block-name';
+        title.textContent = blockName;
+        block.appendChild(title);
+        const row = document.createElement('div');
+        row.className = 'dist-prefs';
+        prefs.forEach(([name, level]) => {
+          const tag = document.createElement('span');
+          tag.className = 'dist-pref';
+          tag.style.background = levelColors[level];
+          tag.style.color = levelTextColors[level];
+          tag.textContent = name;
+          tag.title = levelLabels[level];
+          row.appendChild(tag);
+        });
+        block.appendChild(row);
+        container.appendChild(block);
+      });
+    }
+    buildDistBlocks();
+
+    function openLightbox(el, caption, note) {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const img = el.querySelector('img');
+      if (img) {
+        lbImg.innerHTML = '<img src="' + img.src + '" style="max-width:80vw;max-height:70vh;border-radius:8px;object-fit:contain;">';
+      } else {
+        lbImg.innerHTML = 'photo';
+      }
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-note').textContent = note;
+      lb.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+
+    // テーブル内 写真セルのライトボックス
+    function openCellLightbox(el) {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const row = el.closest('tr');
+      const cells = row ? row.querySelectorAll('td') : [];
+      // 2番目のセル（名称/書籍名/作品名/製品名）をキャプションに
+      const caption = cells.length > 1 ? cells[1].textContent.trim() : '';
+      // 最後のセル（備考）をノートに
+      const note = cells.length > 1 ? cells[cells.length-1].textContent.trim() : '';
+      const img = el.querySelector('img');
+      if (img) {
+        lbImg.innerHTML = '<img src="' + img.src + '" style="max-width:80vw;max-height:70vh;border-radius:8px;object-fit:contain;">';
+      } else {
+        lbImg.innerHTML = 'photo';
+      }
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-note').textContent = note;
+      lb.classList.add('open');
+    }
+
+    // 色見本のライトボックス
+    function openSwatchLightbox(el) {
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lightbox-img');
+      const row = el.closest('tr');
+      const cells = row ? row.querySelectorAll('td') : [];
+      const caption = cells.length > 1 ? cells[1].textContent.trim() : '';
+      const note = cells.length > 1 ? cells[cells.length-1].textContent.trim() : '';
+      const color = el.style.background;
+      lbImg.innerHTML = '<div style="width:300px;height:300px;border-radius:8px;background:' + color + ';"></div>';
+      document.getElementById('lightbox-caption').textContent = caption;
+      document.getElementById('lightbox-note').textContent = note;
+      lb.classList.add('open');
+    }
+  </script>
+</body>
+</html>
